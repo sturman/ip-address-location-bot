@@ -1,3 +1,9 @@
+## [1.5.1](https://github.com/sturman/ip-address-location-bot/compare/v1.5.0...v1.5.1) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** apply npm audit fix to resolve critical vulnerability ([b1bc71d](https://github.com/sturman/ip-address-location-bot/commit/b1bc71d87751c9e69e5f899c25b3a321b22a2596))
+
 ## [1.5.0](https://github.com/sturman/ip-address-location-bot/compare/v1.4.0...v1.5.0) (2026-11-25)
 
 ### Features
