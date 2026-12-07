@@ -5,7 +5,7 @@ const config: Config = {
   transform: {
     '^.+\\.tsx?$': 'ts-jest',
   },
-  moduleFileExtensions: ['ts', 'js', 'json'],
+  moduleFileExtensions: ['ts', 'js', 'cjs', 'json'],
   testRegex: '.*\\.spec\\.ts$',
   collectCoverageFrom: ['./**/src/**/*.ts'],
   passWithNoTests: true,

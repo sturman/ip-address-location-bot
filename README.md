@@ -2,7 +2,7 @@
 Running on [AWS Lambda](https://aws.amazon.com/lambda/)
 
 Developed with
- - [telegraf.js](https://telegraf.js.org/#/)
+ - [node-telegram-bot-api](https://github.com/yagop/node-telegram-bot-api)
  - [AWS CDK](https://github.com/aws/aws-cdk)
  
 https://t.me/ipaddressbot
