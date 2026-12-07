@@ -1,25 +1,29 @@
-import { Context } from 'telegraf';
-import { Message } from '@telegraf/types/message';
 import { isIP } from 'node:net';
 import axios from 'axios';
-import { code, fmt, pre } from 'telegraf/format';
+import { EntityBuilder, type Context } from 'node-telegram-bot-api';
 import { IpInfo } from '../types/ip.info';
 
-export const ip = async (ctx: Context) => {
-  const message = ctx.message as Message.TextMessage;
-  const text = message.text;
-  if (isIP(text) != 0) {
+export const ip = async (ctx: Context): Promise<void> => {
+  const message = ctx.message;
+  const text = message?.text;
+  if (!message || text === undefined) {
+    return;
+  }
+
+  const replyParameters = { reply_parameters: { message_id: message.message_id } };
+  if (isIP(text) !== 0) {
     const ipInfo = await fetchIpInfo(text);
     const ipInfoText = JSON.stringify(ipInfo, null, 2);
-    await ctx.reply(pre('json')`${ipInfoText}`, { reply_parameters: { message_id: message.message_id } });
+    await ctx.reply({ ...new EntityBuilder().pre(ipInfoText, 'json').build(), ...replyParameters });
   } else {
-    await ctx.reply(fmt`${code(text)} is not a valid IP address`, {
-      reply_parameters: { message_id: message.message_id },
+    await ctx.reply({
+      ...new EntityBuilder().code(text).plain(' is not a valid IP address').build(),
+      ...replyParameters,
     });
   }
 };
 
-const fetchIpInfo = async (ipAddress: string) => {
-  const response = await axios.get(`https://ipwhois.app/json/${ipAddress}`);
-  return response.data as IpInfo;
+const fetchIpInfo = async (ipAddress: string): Promise<IpInfo> => {
+  const response = await axios.get<IpInfo>(`https://ipwhois.app/json/${ipAddress}`);
+  return response.data;
 };
