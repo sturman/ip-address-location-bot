@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { AxiosError, type AxiosResponse } from 'axios';
 import type { APIGatewayProxyEventV2 } from 'aws-lambda';
 import type { Bot, Update } from 'node-telegram-bot-api';
 import { createBot, createWebhookHandler } from '../functions/ip-address-location-bot/bot';
@@ -12,6 +12,7 @@ beforeEach(() => {
   axiosGet.mockRejectedValue(new Error('unexpected network call in test'));
 });
 
+const LOOKUP_BUSY_TEXT = 'The IP lookup service is busy right now. Please try again later.';
 const TOKEN = '123:test-token';
 const CHAT = { id: 42, type: 'private' as const, first_name: 'Test' };
 const FROM = { id: 42, is_bot: false, first_name: 'Test' };
@@ -221,13 +222,42 @@ describe('bot', () => {
     expect(sentMessages(telegram.calls)).toHaveLength(0);
   });
 
-  it('logs and swallows errors from the IP lookup', async () => {
-    axiosGet.mockRejectedValueOnce(new Error('Request failed with status code 429'));
+  it('replies that the lookup service is busy when the lookup is rate limited', async () => {
+    axiosGet.mockRejectedValueOnce(
+      new AxiosError('Request failed with status code 429', 'ERR_BAD_REQUEST', undefined, undefined, {
+        status: 429,
+      } as AxiosResponse),
+    );
 
-    await expect(bot.handleUpdate(textUpdate('1.1.1.1'))).resolves.toBeUndefined();
+    await bot.handleUpdate(textUpdate('1.1.1.1'));
 
-    expect(loggerError).toHaveBeenCalledTimes(1);
-    expect(sentMessages(telegram.calls)).toHaveLength(0);
+    const sent = sentMessages(telegram.calls);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({
+      chat_id: CHAT.id,
+      text: LOOKUP_BUSY_TEXT,
+      reply_parameters: { message_id: 10 },
+    });
+    expect(loggerError).toHaveBeenCalledWith('IP lookup failed', {
+      ipAddress: '1.1.1.1',
+      status: 429,
+      error: 'Request failed with status code 429',
+    });
+  });
+
+  it('replies that the lookup service is busy when the lookup fails without a response', async () => {
+    axiosGet.mockRejectedValueOnce(new Error('socket hang up'));
+
+    await bot.handleUpdate(textUpdate('8.8.4.4'));
+
+    const sent = sentMessages(telegram.calls);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].text).toBe(LOOKUP_BUSY_TEXT);
+    expect(loggerError).toHaveBeenCalledWith('IP lookup failed', {
+      ipAddress: '8.8.4.4',
+      status: undefined,
+      error: 'socket hang up',
+    });
   });
 });
 
