@@ -1,3 +1,9 @@
+## [1.5.3](https://github.com/sturman/ip-address-location-bot/compare/v1.5.2...v1.5.3) (2026-12-07)
+
+### Bug Fixes
+
+* **bot:** reply when the IP lookup service is unavailable ([15aa656](https://github.com/sturman/ip-address-location-bot/commit/15aa656ce2de5d4688f997bd9973001d74c472fd))
+
 ## [1.5.2](https://github.com/sturman/ip-address-location-bot/compare/v1.5.1...v1.5.2) (2026-12-01)
 
 ### Bug Fixes
