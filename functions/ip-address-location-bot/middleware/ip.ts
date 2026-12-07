@@ -34,7 +34,7 @@ export const ip = async (ctx: Context): Promise<void> => {
 /** Returns `undefined` when the lookup fails, after logging why. */
 const fetchIpInfo = async (ipAddress: string): Promise<IpInfo | undefined> => {
   try {
-    const response = await axios.get<IpInfo>(`https://ipwhois.app/json/${ipAddress}`);
+    const response = await axios.get<IpInfo>(`https://ipwho.is/${ipAddress}`);
     return response.data;
   } catch (error: unknown) {
     logger.error('IP lookup failed', {

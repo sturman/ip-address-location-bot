@@ -8,7 +8,7 @@ const axiosGet = jest.spyOn(axios, 'get');
 let loggerError: jest.SpyInstance;
 
 beforeEach(() => {
-  // never reach the real ipwhois.app; tests opt in with mockResolvedValueOnce
+  // never reach the real ipwho.is; tests opt in with mockResolvedValueOnce
   axiosGet.mockRejectedValue(new Error('unexpected network call in test'));
 });
 
@@ -157,7 +157,7 @@ describe('bot', () => {
 
     await bot.handleUpdate(textUpdate('8.8.8.8'));
 
-    expect(axiosGet).toHaveBeenCalledWith('https://ipwhois.app/json/8.8.8.8');
+    expect(axiosGet).toHaveBeenCalledWith('https://ipwho.is/8.8.8.8');
     const sent = sentMessages(telegram.calls);
     expect(sent).toHaveLength(1);
     const expectedText = JSON.stringify(ipInfo, null, 2);
@@ -174,8 +174,20 @@ describe('bot', () => {
 
     await bot.handleUpdate(textUpdate('2606:4700:4700::1111'));
 
-    expect(axiosGet).toHaveBeenCalledWith('https://ipwhois.app/json/2606:4700:4700::1111');
+    expect(axiosGet).toHaveBeenCalledWith('https://ipwho.is/2606:4700:4700::1111');
     expect(sentMessages(telegram.calls)).toHaveLength(1);
+  });
+
+  it('passes through an application-level lookup error such as a reserved range', async () => {
+    const reserved = { ip: '192.168.1.1', success: false, message: 'Reserved range' };
+    axiosGet.mockResolvedValueOnce({ data: reserved });
+
+    await bot.handleUpdate(textUpdate('192.168.1.1'));
+
+    expect(axiosGet).toHaveBeenCalledWith('https://ipwho.is/192.168.1.1');
+    const sent = sentMessages(telegram.calls);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].text).toBe(JSON.stringify(reserved, null, 2));
   });
 
   it('rejects text that is not an IP address with a code-formatted echo', async () => {
