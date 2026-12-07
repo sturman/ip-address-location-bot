@@ -1,3 +1,9 @@
+## [1.5.4](https://github.com/sturman/ip-address-location-bot/compare/v1.5.3...v1.5.4) (2026-12-07)
+
+### Bug Fixes
+
+* **bot:** switch IP lookups to the ipwho.is endpoint ([33ecd0f](https://github.com/sturman/ip-address-location-bot/commit/33ecd0f51bd6ac3cd86946ea802977125ec01aa9))
+
 ## [1.5.3](https://github.com/sturman/ip-address-location-bot/compare/v1.5.2...v1.5.3) (2026-12-07)
 
 ### Bug Fixes
