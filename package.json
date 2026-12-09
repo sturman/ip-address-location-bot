@@ -38,7 +38,7 @@
     "typescript-eslint": "^8.72.2"
   },
   "dependencies": {
-    "@aws-lambda-powertools/logger": "^2.36.0",
+    "@aws-lambda-powertools/logger": "^2.37.0",
     "@types/aws-lambda": "^8.10.164",
     "aws-cdk-lib": "2.278.0",
     "axios": "^1.22.0",
