@@ -18,7 +18,7 @@ jobs:
         run: npm run ts-check
       - name: Prettier
         run: npm run prettier:check:ci
-      - name: ESLint
-        run: npm run eslint
+      - name: Lint
+        run: npm run lint
       - name: Test
         run: npm run test
