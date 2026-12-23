@@ -11,7 +11,7 @@
     "ts-check": "tsc --noEmit",
     "prettier:check:ci": "prettier --check .",
     "prettier:format": "prettier --write .",
-    "eslint": "eslint .",
+    "lint": "oxlint .",
     "cdk": "cdk",
     "cdk:synth": "cdk synth",
     "cdk:diff": "cdk diff",
@@ -19,23 +19,22 @@
     "semantic-release": "semantic-release"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@semantic-release/changelog": "^8.0.0",
     "@semantic-release/git": "^11.0.1",
+    "@swc/core": "^1.16.32",
+    "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
     "@types/node": "26.6.12",
     "aws-cdk": "2.1151.0",
     "conventional-changelog-conventionalcommits": "9.3.1",
     "esbuild": "^0.28.2",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
     "jest": "^30.5.2",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "prettier": "3.10.2",
     "semantic-release": "^26.0.3",
-    "ts-jest": "^29.4.15",
-    "ts-node": "^10.9.2",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "tsx": "^4.23.16",
+    "typescript": "~7.1.2"
   },
   "dependencies": {
     "@aws-lambda-powertools/logger": "^2.37.0",
